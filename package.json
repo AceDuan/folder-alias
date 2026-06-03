@@ -33,6 +33,26 @@
     "onStartupFinished"
   ],
   "contributes": {
+    "configuration": {
+      "title": "folder-alias",
+      "properties": {
+        "folder-alias.configLocation": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "vscode",
+            "root"
+          ],
+          "enumDescriptions": [
+            "Save under .vscode only when the alias file already exists there.",
+            "Create .vscode and save alias files there.",
+            "Save alias files in the workspace root."
+          ],
+          "description": "Controls where folder-alias JSON files are saved."
+        }
+      }
+    },
     "commands": [
       {
         "command": "folder-alias.addAlias",
@@ -101,6 +121,7 @@
     "tsdown": "^0.15.4",
     "typescript": "^5.9.2",
     "ufo": "^1.6.1",
+    "vitest": "^4.1.8",
     "vscode-ext-gen": "^1.2.1"
   }
 }
